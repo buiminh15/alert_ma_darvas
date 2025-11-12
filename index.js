@@ -473,10 +473,26 @@ async function checkAllMA() {
 // API endpoint: /api/check-ma
 app.get('/api/check-ma', async (req, res) => {
   try {
+    console.log('Bắt đầu xử lý /api/check-ma');
     await checkAllMA();
     await checkAllDarvas();
+    console.log('Hoàn tất xử lý /api/check-ma');
+
+    // ✅ Gửi phản hồi về cho client
+    res.status(200).json({
+      success: true,
+      message: 'Quét MA và Darvas hoàn tất.'
+    });
+
   } catch (error) {
     console.error('Lỗi khi xử lý API:', error.message);
+
+    // ✅ Gửi phản hồi lỗi về cho client
+    res.status(500).json({
+      success: false,
+      message: 'Đã xảy ra lỗi trong quá trình xử lý.',
+      error: error.message // Có thể bỏ dòng này trong môi trường production để bảo mật
+    });
   }
 });
 
