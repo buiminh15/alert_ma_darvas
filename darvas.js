@@ -235,7 +235,6 @@ async function checkDarvasSingle(symbol, resolution = '1D') {
 // ─── 6. 🧠 Logic quét chính: chỉ Darvas thuần ──────────────────────────────────
 async function checkAllDarvas() {
   const symbols = await getWatchedSymbols();
-  console.log(`🔍 Đang kiểm tra ${symbols.length} mã cổ phiếu (Darvas thuần)...`);
 
   for (const symbol of symbols) {
     const dailyResult = await checkDarvasSingle(symbol, '1D');
@@ -276,7 +275,6 @@ async function checkAllDarvas() {
             • KL > TB 20 ngày: ${latest.avgVol20 && latest.volume > latest.avgVol20 ? '✅' : '❌'} (${latest.volume.toFixed(0)} vs ${latest.avgVol20?.toFixed(0) || 'N/A'})
           🎯 KHUYẾN NGHỊ: MUA — Tín hiệu Darvas thuần + khối lượng
           `;
-        console.log(message);
         await sendTelegramNotification(message, true);
       }
 
@@ -287,7 +285,6 @@ async function checkAllDarvas() {
           💰 Giá: ${latest.close.toFixed(2)} < Đáy hộp: ${latest.bottom.toFixed(2)}
           🎯 KHUYẾN NGHỊ: BÁN / DỪNG LỖ — Tín hiệu Darvas thuần
           `;
-        console.log(message);
         await sendTelegramNotification(message, true);
       }
     }
@@ -315,7 +312,6 @@ async function checkAllDarvas() {
     }
   }
 
-  console.log('\n✅ Hoàn tất quét Darvas thuần.');
 }
 
 // ─── 7. Chạy chương trình ─────────────────────────────────────────────────────

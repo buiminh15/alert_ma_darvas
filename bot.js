@@ -7,7 +7,6 @@ const TELEGRAM_BOT_TOKEN_DARVAS = process.env.TELEGRAM_BOT_TOKEN_DARVAS;
 
 async function sendTelegramNotification(message, isDarvasRoom = false) {
   if (!TELEGRAM_BOT_TOKEN || (!TELEGRAM_CHAT_ID && !TELEGRAM_BOT_TOKEN_DARVAS)) {
-    console.error('Lỗi: TELEGRAM_BOT_TOKEN hoặc cả hai TELEGRAM_CHAT_ID đều chưa được thiết lập trong biến môi trường.');
     return;
   }
 
@@ -15,7 +14,6 @@ async function sendTelegramNotification(message, isDarvasRoom = false) {
   const bot = isDarvasRoom ? TELEGRAM_BOT_TOKEN_DARVAS : TELEGRAM_BOT_TOKEN;
 
   if (!bot) {
-    console.error(`Lỗi: No bot`);
     return;
   }
 
@@ -28,13 +26,9 @@ async function sendTelegramNotification(message, isDarvasRoom = false) {
       chat_id: TELEGRAM_CHAT_ID,
       parse_mode: "Markdown"
     });
-    console.log(`Notification sent to Telegram`);
   } catch (error) {
     if (error.response) {
-      console.error("Telegram API Error:", error.response.status, error.response.statusText);
-      console.error("Response data:", error.response.data);
     } else {
-      console.error("Axios Error:", error.message);
     }
   }
 }

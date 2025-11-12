@@ -295,7 +295,6 @@ async function checkMASingle(symbol, resolution = '1D') {
 // ─── 7. 🧠 Logic quét chính: Darvas + tín hiệu MA bổ sung ─────────────────────
 async function checkAllMA() {
   const symbols = await getWatchedSymbols();
-  console.log(`🔍 Đang kiểm tra ${symbols.length} mã cổ phiếu...`);
 
   for (const symbol of symbols) {
     const dailyResult = await checkMASingle(symbol, '1D');
@@ -349,7 +348,6 @@ async function checkAllMA() {
             • KL > TB 20 ngày: ${latest.avgVol20 && latest.volume > latest.avgVol20 ? '✅' : '❌'} (${latest.volume.toFixed(0)} vs ${latest.avgVol20?.toFixed(0) || 'N/A'})
           🎯 KHUYẾN NGHỊ: MUA — Tín hiệu mạnh, đa yếu tố xác nhận
           `;
-        console.log(message);
         await sendTelegramNotification(message);
       }
 
@@ -362,7 +360,6 @@ async function checkAllMA() {
             • Dưới MA20: ✅ (${latest.close.toFixed(2)} < ${latest.ma20?.toFixed(2) || 'N/A'})
           🎯 KHUYẾN NGHỊ: BÁN / DỪNG LỖ — Ưu tiên bảo toàn vốn
           `;
-        console.log(message);
         await sendTelegramNotification(message);
       }
     }
@@ -385,7 +382,6 @@ async function checkAllMA() {
           🎯 KẾT LUẬN:
             ===> KHUYẾN NGHỊ: BÁN (Tín hiệu yếu rõ rệt)
           `;
-        console.log(message);
         await sendTelegramNotification(message);
       }
     }
@@ -411,7 +407,6 @@ async function checkAllMA() {
           🎯 KẾT LUẬN:
             ===> KHUYẾN NGHỊ: BÁN ${isHighVolumeW ? '(Mạnh hơn do bùng nổ khối lượng)' : ''}
           `;
-        console.log(message);
         await sendTelegramNotification(message);
       }
 
@@ -427,7 +422,6 @@ async function checkAllMA() {
         🎯 KẾT LUẬN:
           ===> KHUYẾN NGHỊ: BÁN 1 PHẦN ${isHighVolumeW ? '(Mạnh hơn do bùng nổ khối lượng)' : ''}
         `;
-        console.log(message);
         await sendTelegramNotification(message);
       }
     }
@@ -446,13 +440,11 @@ async function checkAllMA() {
 🎯 KẾT LUẬN:
    ===> KHUYẾN NGHỊ: CÂN NHẮC MUA (Xu hướng mạnh có hỗ trợ khối lượng — theo dõi breakout Darvas hoặc hồi về MA)
 `;
-        console.log(message);
         await sendTelegramNotification(message);
       }
     }
   }
 
-  console.log('\n✅ Hoàn tất quét.');
 }
 
 // ─── 8. Chạy chương trình ─────────────────────────────────────────────────────
@@ -473,10 +465,8 @@ async function checkAllMA() {
 // API endpoint: /api/check-ma
 app.get('/api/check-ma', async (req, res) => {
   try {
-    console.log('Bắt đầu xử lý /api/check-ma');
     await checkAllMA();
     await checkAllDarvas();
-    console.log('Hoàn tất xử lý /api/check-ma');
 
     // ✅ Gửi phản hồi về cho client
     res.status(200).json({
@@ -485,13 +475,12 @@ app.get('/api/check-ma', async (req, res) => {
     });
 
   } catch (error) {
-    console.error('Lỗi khi xử lý API:', error.message);
 
     // ✅ Gửi phản hồi lỗi về cho client
     res.status(500).json({
       success: false,
       message: 'Đã xảy ra lỗi trong quá trình xử lý.',
-      error: error.message // Có thể bỏ dòng này trong môi trường production để bảo mật
+      error: error.message
     });
   }
 });
@@ -500,7 +489,4 @@ app.get('/api/check-ma', async (req, res) => {
 
 // Khởi động server
 app.listen(PORT, () => {
-  console.log(`🚀 Server đang chạy tại http://localhost:${PORT}`);
-  console.log(`📊 API endpoint: GET /api/check-ma`);
-  console.log(`📊 API endpoint: GET /api/check-ma/:symbol`);
 });
